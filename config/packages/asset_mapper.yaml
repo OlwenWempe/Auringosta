@@ -1,9 +1,13 @@
 framework:
     asset_mapper:
+        vendor_dir: '%kernel.project_dir%/assets/vendor'
         # The paths to make available to the asset mapper.
         paths:
             - assets/
+            - var/sass/
         missing_import_mode: strict
+        excluded_patterns:
+            - '**/assets/styles/**/_*.scss'
 
 when@prod:
     framework:

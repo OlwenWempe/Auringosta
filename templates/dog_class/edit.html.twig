@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit DogClass{% endblock %}
+
+{% block body %}
+    <h1>Edit DogClass</h1>
+
+    {{ include('dog_class/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_dog_class_index') }}">back to list</a>
+
+    {{ include('dog_class/_delete_form.html.twig') }}
+{% endblock %}

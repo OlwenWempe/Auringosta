@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New DogClass{% endblock %}
+
+{% block body %}
+    <h1>Create new DogClass</h1>
+
+    {{ include('dog_class/_form.html.twig') }}
+
+    <a href="{{ path('app_dog_class_index') }}">back to list</a>
+{% endblock %}

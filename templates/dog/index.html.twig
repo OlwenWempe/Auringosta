@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dog index{% endblock %}
+
+{% block body %}
+    <h1>Dog index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Description</th>
+                <th>For_sale</th>
+                <th>Status</th>
+                <th>Price</th>
+                <th>Allowed_to_display</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for dog in dogs %}
+            <tr>
+                <td>{{ dog.id }}</td>
+                <td>{{ dog.name }}</td>
+                <td>{{ dog.gender }}</td>
+                <td>{{ dog.description }}</td>
+                <td>{{ dog.forSale ? 'Yes' : 'No' }}</td>
+                <td>{{ dog.status }}</td>
+                <td>{{ dog.price }}</td>
+                <td>{{ dog.allowedToDisplay ? 'Yes' : 'No' }}</td>
+                <td>
+                    <a href="{{ path('app_dog_show', {'id': dog.id}) }}">show</a>
+                    <a href="{{ path('app_dog_edit', {'id': dog.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_dog_new') }}">Create new</a>
+{% endblock %}

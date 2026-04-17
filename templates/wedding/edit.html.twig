@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Wedding{% endblock %}
+
+{% block body %}
+    <h1>Edit Wedding</h1>
+
+    {{ include('wedding/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_wedding_index') }}">back to list</a>
+
+    {{ include('wedding/_delete_form.html.twig') }}
+{% endblock %}

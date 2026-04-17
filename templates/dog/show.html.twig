@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dog{% endblock %}
+
+{% block body %}
+    <h1>Dog</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ dog.id }}</td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>{{ dog.name }}</td>
+            </tr>
+            <tr>
+                <th>Gender</th>
+                <td>{{ dog.gender }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ dog.description }}</td>
+            </tr>
+            <tr>
+                <th>For_sale</th>
+                <td>{{ dog.forSale ? 'Yes' : 'No' }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>{{ dog.status }}</td>
+            </tr>
+            <tr>
+                <th>Price</th>
+                <td>{{ dog.price }}</td>
+            </tr>
+            <tr>
+                <th>Allowed_to_display</th>
+                <td>{{ dog.allowedToDisplay ? 'Yes' : 'No' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_dog_index') }}">back to list</a>
+
+    <a href="{{ path('app_dog_edit', {'id': dog.id}) }}">edit</a>
+
+    {{ include('dog/_delete_form.html.twig') }}
+{% endblock %}
