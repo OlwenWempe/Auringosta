@@ -53,7 +53,7 @@ class Dog
     private ?Wedding $wedding = null;
 
     #[ORM\ManyToOne(inversedBy: 'female_id')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: true)]
     private ?Wedding $female_wedding = null;
 
     /**
